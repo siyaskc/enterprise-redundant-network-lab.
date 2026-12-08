@@ -1,100 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Blueprint-style drawing in blue and gold of a dual ISP network with paired routers, firewalls, core switches and three VLAN access switches">
-  <title>Redundant enterprise network blueprint</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" width="320" height="340" role="img" aria-label="Minimal line drawing of a dual ISP network with paired firewalls, twin core switches, three access switches and three VLANs">
+  <title>Redundant network schematic</title>
   <style>
-    .flow { stroke-dasharray: 5 6; animation: flow 1.6s linear infinite; }
-    @keyframes flow { to { stroke-dashoffset: -22; } }
-    .pulse { animation: pulse 2.2s ease-in-out infinite; }
-    @keyframes pulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+    .flow { stroke-dasharray: 4 5; animation: flow 1.8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -18; } }
     text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
   </style>
-  <defs>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M20 0H0V20" fill="none" stroke="#7fb2ff" stroke-opacity=".16"/>
-    </pattern>
-    <pattern id="grid2" width="100" height="100" patternUnits="userSpaceOnUse">
-      <path d="M100 0H0V100" fill="none" stroke="#7fb2ff" stroke-opacity=".3"/>
-    </pattern>
-    <clipPath id="frame"><rect width="400" height="420" rx="22"/></clipPath>
-  </defs>
+  <rect x="1" y="1" width="318" height="338" rx="16" fill="#0b1220" stroke="#1f2937" stroke-width="2"/>
 
-  <g clip-path="url(#frame)">
-    <rect width="400" height="420" fill="#0b3d91"/>
-    <rect width="400" height="420" fill="url(#grid)"/>
-    <rect width="400" height="420" fill="url(#grid2)"/>
-
-    <!-- ISP clouds -->
-    <g fill="#0b3d91" stroke="#ffc83d" stroke-width="2.4">
-      <path d="M62 52 a14 14 0 0 1 8 -26 a18 18 0 0 1 34 4 a13 13 0 0 1 4 22 Z"/>
-      <path d="M262 52 a14 14 0 0 1 8 -26 a18 18 0 0 1 34 4 a13 13 0 0 1 4 22 Z"/>
-    </g>
-    <text x="90" y="46" font-size="11" fill="#ffc83d" text-anchor="middle">ISP-1</text>
-    <text x="290" y="46" font-size="11" fill="#ffc83d" text-anchor="middle">ISP-2</text>
-
-    <!-- links ISP -> router -> firewall -->
-    <g stroke="#ffc83d" stroke-width="2.2" fill="none">
-      <path d="M90 58 V86"/>
-      <path d="M290 58 V86" class="flow"/>
-      <path d="M90 116 V148"/>
-      <path d="M290 116 V148" class="flow"/>
-    </g>
-
-    <!-- routers -->
-    <g font-size="11" text-anchor="middle" fill="#ffc83d">
-      <rect x="62" y="86" width="56" height="30" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.4"/><text x="90" y="105">R1</text>
-      <rect x="262" y="86" width="56" height="30" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.4" stroke-dasharray="5 4"/><text x="290" y="105">R2</text>
-    </g>
+  <g font-size="10" text-anchor="middle">
+    <!-- ISPs -->
+    <rect x="40" y="22" width="70" height="24" rx="12" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/><text x="75" y="38" fill="#e5e7eb">ISP-1</text>
+    <rect x="210" y="22" width="70" height="24" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/><text x="245" y="38" fill="#9ca3af">ISP-2</text>
+    <path d="M75 46 V72" stroke="#22d3ee" stroke-width="1.6"/>
+    <path d="M245 46 V72" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 3"/>
 
     <!-- firewalls -->
-    <g font-size="11" text-anchor="middle" fill="#ffc83d">
-      <rect x="58" y="148" width="64" height="34" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.6"/>
-      <path d="M72 158 h36 M72 165 h36 M72 172 h36" stroke="#ffc83d" stroke-opacity=".45"/>
-      <text x="90" y="170" font-weight="700">FW1</text>
-      <rect x="258" y="148" width="64" height="34" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.6" stroke-dasharray="5 4"/>
-      <text x="290" y="170" font-weight="700">FW2</text>
-    </g>
-    <!-- HA heartbeat -->
-    <path d="M122 165 H258" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="3 5" class="flow"/>
-    <text x="190" y="159" font-size="9.5" fill="#ffffff" text-anchor="middle">HA heartbeat</text>
-    <text x="190" y="181" font-size="9" fill="#ffe08a" text-anchor="middle" class="pulse">configured · unproven</text>
+    <rect x="40" y="72" width="70" height="28" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8"/><text x="75" y="90" fill="#e5e7eb" font-weight="700">FW1</text>
+    <rect x="210" y="72" width="70" height="28" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3"/><text x="245" y="90" fill="#9ca3af" font-weight="700">FW2</text>
+    <path class="flow" d="M110 86 H210" stroke="#22d3ee" stroke-width="1.4"/>
+    <text x="160" y="80" font-size="8.5" fill="#64748b">HA</text>
 
-    <!-- core zone -->
-    <rect x="62" y="206" width="276" height="66" rx="12" fill="#0e48a8" fill-opacity=".55" stroke="#ffc83d" stroke-width="1.8" stroke-dasharray="8 5"/>
-    <text x="72" y="220" font-size="9.5" fill="#ffe08a">CORE · HSRP · OSPF · DHCP</text>
-    <g font-size="11" text-anchor="middle" fill="#ffc83d">
-      <rect x="86" y="232" width="84" height="30" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.4"/><text x="128" y="251">DSW1</text>
-      <rect x="230" y="232" width="84" height="30" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.4"/><text x="272" y="251">DSW2</text>
-    </g>
-    <path d="M170 247 H230" stroke="#ffffff" stroke-width="2.4"/>
-    <text x="200" y="242" font-size="9.5" fill="#ffffff" text-anchor="middle">LACP</text>
+    <!-- core -->
+    <path d="M75 100 V130" stroke="#22d3ee" stroke-width="1.6"/>
+    <path d="M245 100 V130" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <rect x="40" y="130" width="240" height="52" rx="10" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <rect x="56" y="143" width="78" height="26" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="1.6"/><text x="95" y="160" fill="#e5e7eb">CORE-1</text>
+    <rect x="186" y="143" width="78" height="26" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="1.6"/><text x="225" y="160" fill="#e5e7eb">CORE-2</text>
+    <path d="M134 156 H186" stroke="#e5e7eb" stroke-width="2"/>
+    <text x="160" y="150" font-size="8" fill="#9ca3af">LACP</text>
 
-    <!-- FW to core -->
-    <g stroke="#ffc83d" stroke-width="2.2" fill="none">
-      <path d="M90 182 V206"/>
-      <path d="M290 182 V206" stroke-dasharray="5 4"/>
-    </g>
+    <!-- access -->
+    <path d="M70 182 V214 M160 182 V214 M250 182 V214" stroke="#22d3ee" stroke-width="1.6"/>
+    <rect x="40" y="214" width="60" height="26" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.6"/><text x="70" y="231" fill="#cbd5e1">ACC-1</text>
+    <rect x="130" y="214" width="60" height="26" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.6"/><text x="160" y="231" fill="#cbd5e1">ACC-2</text>
+    <rect x="220" y="214" width="60" height="26" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.6"/><text x="250" y="231" fill="#cbd5e1">ACC-3</text>
 
-    <!-- access switches -->
-    <g stroke="#ffc83d" stroke-width="2.2" fill="none">
-      <path d="M90 272 V300"/><path d="M200 272 V300"/><path d="M310 272 V300"/>
-    </g>
-    <g font-size="11" text-anchor="middle" fill="#ffc83d">
-      <rect x="62" y="300" width="56" height="28" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.4"/><text x="90" y="318">SW1</text>
-      <rect x="172" y="300" width="56" height="28" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.4"/><text x="200" y="318">SW2</text>
-      <rect x="282" y="300" width="56" height="28" rx="6" fill="#0b3d91" stroke="#ffc83d" stroke-width="2.4"/><text x="310" y="318">SW3</text>
-    </g>
+    <!-- vlans -->
+    <path d="M70 240 V262 M160 240 V262 M250 240 V262" stroke="#334155" stroke-width="1.4"/>
+    <rect x="36" y="262" width="68" height="22" rx="11" fill="#22d3ee"/><text x="70" y="277" fill="#0b1220" font-weight="700">VLAN 10</text>
+    <rect x="126" y="262" width="68" height="22" rx="11" fill="#22d3ee"/><text x="160" y="277" fill="#0b1220" font-weight="700">VLAN 20</text>
+    <rect x="216" y="262" width="68" height="22" rx="11" fill="#22d3ee"/><text x="250" y="277" fill="#0b1220" font-weight="700">VLAN 30</text>
 
-    <!-- VLAN tags -->
-    <g font-size="10" text-anchor="middle">
-      <rect x="54" y="338" width="72" height="22" rx="11" fill="#ffc83d"/><text x="90" y="353" fill="#0b3d91" font-weight="700">VLAN 10</text>
-      <rect x="164" y="338" width="72" height="22" rx="11" fill="#ffc83d"/><text x="200" y="353" fill="#0b3d91" font-weight="700">VLAN 20</text>
-      <rect x="274" y="338" width="72" height="22" rx="11" fill="#ffc83d"/><text x="310" y="353" fill="#0b3d91" font-weight="700">VLAN 30</text>
-      <text x="90" y="373" fill="#ffe08a">Sales</text><text x="200" y="373" fill="#ffe08a">IT</text><text x="310" y="373" fill="#ffe08a">HR</text>
-    </g>
-
-    <!-- title block -->
-    <rect x="22" y="384" width="356" height="24" rx="3" fill="none" stroke="#ffc83d" stroke-width="1.6"/>
-    <text x="32" y="400" font-size="10" fill="#ffc83d">ENTERPRISE REDUNDANT LAB · EVE-NG</text>
-    <text x="368" y="400" font-size="10" fill="#ffffff" text-anchor="end">REV A</text>
+    <text x="160" y="318" font-size="9" fill="#64748b" letter-spacing="1">DUAL ISP · HA FIREWALLS · TWIN CORES</text>
   </g>
-  <rect x="1.5" y="1.5" width="397" height="417" rx="21" fill="none" stroke="#ffc83d" stroke-width="3" opacity=".95"/>
 </svg>

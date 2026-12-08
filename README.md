@@ -1,81 +1,54 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0B3D91,55:2F6FD6,100:FFC83D&text=Redundant%20Lab&fontColor=FFFFFF&fontSize=60&fontAlignY=38&animation=fadeIn&desc=One%20firewall%20is%20a%20single%20point%20of%20drama&descColor=FFFFFF&descSize=19&descAlignY=60" width="100%" alt="Gradient wave header for Redundant Enterprise Network Lab on EVE-NG"/>
+<div align="center">
+  <img src="./assets/banner.svg" width="100%" alt="Redundant Network Lab banner"/>
+</div>
 
-<img align="right" src="./assets/readme-hero.svg" width="340" alt="Blueprint style drawing in blue and gold of a dual ISP network with paired routers, firewalls and core switches"/>
+<div align="center">
+  <img src="https://img.shields.io/badge/Stack-EVE--NG_·_Cisco_IOS_·_FortiGate-0F172A?style=for-the-badge&labelColor=0F172A&logo=cisco&logoColor=22D3EE" alt="Tech stack"/>
+  <img src="https://img.shields.io/badge/Protocols-HSRP_·_OSPF_·_LACP-0F172A?style=for-the-badge&labelColor=0F172A" alt="Protocols"/>
+  <img src="https://img.shields.io/badge/License-MIT-0F172A?style=for-the-badge&labelColor=0F172A" alt="License"/>
+</div>
 
-# Redundant Enterprise Network Lab on EVE-NG
-
-### Because one firewall is a single point of drama.
+<img align="right" src="./assets/readme-hero.svg" width="300" alt="Minimal line drawing of a dual ISP network with paired firewalls, twin core switches and three VLANs"/>
 
 A two-path company network built in EVE-NG with paired edge routers, FortiGate firewalls and multilayer core switches, plus the evidence that each layer works.
-
-- 🏢 **Layered twins:** paired edge routers, FortiGate firewalls and multilayer core switches
-- 🔁 **First-hop redundancy:** HSRP gateway, OSPF routing, LACP between the cores, centralised DHCP
-- 🧱 **Three VLANs:** Sales (10), IT (20) and HR (30), plus an out-of-band management network
-- 🧾 **Honest status:** what works, what broke, and what is still unproven are all written down
-
-![EVE-NG](https://img.shields.io/badge/EVE--NG-0B3D91?style=for-the-badge)
-![Cisco](https://img.shields.io/badge/Cisco_IOS-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
-![FortiGate](https://img.shields.io/badge/FortiGate_7.6.x-EE3124?style=for-the-badge&logo=fortinet&logoColor=white)
-![VMware](https://img.shields.io/badge/VMware_Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white)
-![HSRP](https://img.shields.io/badge/HSRP_%C2%B7_OSPF_%C2%B7_LACP-FFC83D?style=for-the-badge&logoColor=black)
-![HA](https://img.shields.io/badge/FW_HA-CONFIGURED%2C_UNPROVEN-FFC83D?style=for-the-badge&labelColor=0B3D91)
-![License](https://img.shields.io/badge/LICENSE-MIT-2F6FD6?style=for-the-badge)
 
 <br clear="all"/>
 
 ![Topology](docs/images/01-topology.png)
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3000&pause=900&color=FFC83D&background=0B3D91&center=true&vCenter=true&width=760&height=56&lines=Dual+ISP.+Paired+firewalls.+Twin+core+switches;HSRP+%2B+OSPF+%2B+LACP+in+EVE-NG;Evidence+for+every+layer;What+works%2C+what+broke%2C+what+is+unproven" alt="Animated typing text for enterprise-redundant-network-lab."/>
-</div>
-
 ---
 
-## 🧭 Redundancy Topology
+<h2 align="center">Features</h2>
 
-Almost every layer has a twin. Solid lines are what the lab proved; dashed lines are in place but untested.
+- **Layered twins:** paired edge routers, FortiGate firewalls and multilayer core switches
+- **First-hop redundancy:** HSRP gateway, OSPF routing, LACP between the cores, centralised DHCP
+- **Three VLANs:** Sales (10), IT (20) and HR (30), plus an out-of-band management network
+- **Honest status:** what works, what broke, and what is still unproven are all written down
+
+<h2 align="center">Architecture</h2>
+
+Two paths to the internet, one firewall behind each router, twin core switches running HSRP, and one access switch per department.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0B3D91','primaryTextColor':'#FFFFFF','primaryBorderColor':'#FFC83D','lineColor':'#FFC83D','tertiaryColor':'#08306f','edgeLabelBackground':'#08306f','fontFamily':'monospace'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0f172a','primaryTextColor':'#e5e7eb','primaryBorderColor':'#22d3ee','secondaryColor':'#0f172a','tertiaryColor':'#0b1220','lineColor':'#64748b','edgeLabelBackground':'#0b1220','clusterBkg':'#0b1220','clusterBorder':'#1f2937','fontFamily':'monospace'}}}%%
 flowchart TB
-    ISP1(["☁️ ISP-1 · tested<br/>DHCP from VMware NAT"]) --- R1["R1 edge router"]
-    ISP2(["☁️ ISP-2 · untested<br/>192.168.2.0/30"]) -.- R2["R2 edge router"]
-    R1 --- FW1["🛡️ FW1 FortiGate"]
-    R2 -.- FW2["🛡️ FW2 FortiGate"]
-    FW1 -.- HA(["💓 HA heartbeat port4<br/>configured, unproven"])
-    FW2 -.- HA
-
-    subgraph CORE["🏛️ Core · HSRP gateway .254 · OSPF · DHCP"]
-        direction LR
-        DSW1["DSW1<br/>HSRP active"] <-->|LACP| DSW2["DSW2<br/>HSRP standby"]
-    end
-
-    FW1 --- DSW1
-    FW1 --- DSW2
-    FW2 -.-> CORE
-
-    CORE --- SW1["SW1"]
-    CORE --- SW2["SW2"]
-    CORE --- SW3["SW3"]
-    SW1 --- V10["VLAN 10 · Sales<br/>192.168.110.0/24"]
-    SW2 --- V20["VLAN 20 · IT<br/>192.168.120.0/24"]
-    SW3 --- V30["VLAN 30 · HR<br/>192.168.130.0/24"]
-
-    classDef gold fill:#FFC83D,stroke:#0B3D91,color:#0B3D91,stroke-width:2px;
-    classDef blue fill:#0B3D91,stroke:#FFC83D,color:#FFFFFF,stroke-width:2px;
-    classDef light fill:#2F6FD6,stroke:#FFC83D,color:#FFFFFF,stroke-width:2px;
-    classDef red fill:#EE3124,stroke:#FFFFFF,color:#FFFFFF,stroke-width:2px;
-    class ISP1,ISP2 gold;
-    class R1,R2,SW1,SW2,SW3 blue;
-    class FW1,FW2 red;
-    class DSW1,DSW2 light;
-    class HA light;
-    class V10,V20,V30 gold;
+    I1["ISP-1<br/>via R1"] --> FW
+    I2["ISP-2<br/>via R2"] --> FW
+    FW["HA firewalls<br/>FortiGate FW1 / FW2"] --> CORE["Redundant core switches<br/>DSW1 / DSW2 · HSRP · LACP"]
+    CORE --> V["VLAN 10 Sales · VLAN 20 IT · VLAN 30 HR"]
+    classDef core fill:#0f172a,stroke:#22d3ee,stroke-width:2px,color:#e5e7eb;
+    classDef edge fill:#0b1220,stroke:#334155,stroke-width:1.5px,color:#cbd5e1;
+    class FW,CORE core;
+    class I1,I2,V edge;
 ```
 
-The documented packet path is VLAN → access switch → DSW1 (HSRP active) → FW1 (NAT) → R1 → ISP-1. All tests exit through R1 and FW1; the R2/FW2 path and a failover test are still on the to-do list (see **Status and honest limitations** below).
+The documented packet path is VLAN → access switch → DSW1 (HSRP active) → FW1 (NAT) → R1 → ISP-1. The R2/FW2 path and a failover test are still on the to-do list (see **Status and honest limitations** below).
 
 ---
+
+<br/>
+
+<h2 align="center">Features</h2>
 
 ## Objectives
 
@@ -122,6 +95,10 @@ SALES-2 pings 8.8.8.8:
 
 If DSW1 fails, DSW2 takes over at step 3 and PCs keep the same gateway address.
 
+<br/>
+
+<h2 align="center">Setup & Usage</h2>
+
 ## Configuration
 
 Configuration excerpts taken from the lab documentation are in [`configs/`](configs/):
@@ -134,6 +111,10 @@ Configuration excerpts taken from the lab documentation are in [`configs/`](conf
 | [`configs/firewall/FW1-excerpt.cfg`](configs/firewall/FW1-excerpt.cfg) | FortiGate static route, OSPF redistribution and NAT policy |
 
 These are excerpts, not full running-configs. Full device configs can be added when exported from EVE-NG.
+
+<br/>
+
+<h2 align="center">Results / Specs</h2>
 
 ## Verification
 
@@ -192,22 +173,3 @@ EVE-NG, VMware Workstation (VMnet8 NAT), Cisco IOS switching/routing images, For
 ## Author
 
 Muhammed Siyas K C. Feel free to open an issue or get in touch to compare notes.
-
----
-
-## 📊 Repo Vibes
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api/pin/?username=siyaskc&repo=enterprise-redundant-network-lab.&title_color=FFC83D&text_color=FFFFFF&icon_color=FFC83D&bg_color=0B3D91&border_color=FFC83D" alt="Repository card for enterprise-redundant-network-lab."/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=siyaskc&layout=compact&langs_count=6&title_color=FFC83D&text_color=FFFFFF&bg_color=0B3D91&border_color=FFC83D" alt="Top languages card"/>
-
-![Last commit](https://img.shields.io/github/last-commit/siyaskc/enterprise-redundant-network-lab.?style=for-the-badge&color=FFC83D&labelColor=0B3D91)
-![Repo size](https://img.shields.io/github/repo-size/siyaskc/enterprise-redundant-network-lab.?style=for-the-badge&color=2F6FD6&labelColor=0B3D91)
-![Top language](https://img.shields.io/github/languages/top/siyaskc/enterprise-redundant-network-lab.?style=for-the-badge&color=FFC83D&labelColor=0B3D91)
-
-</div>
-
-Made by [Muhammed Siyas K C](https://github.com/siyaskc) · [Portfolio](https://siyas.vercel.app/)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=120&color=0:FFC83D,50:2F6FD6,100:0B3D91" width="100%" alt="Gradient wave footer"/>
