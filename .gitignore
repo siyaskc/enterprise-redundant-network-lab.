@@ -1,5 +1,51 @@
+# --- Device config dumps and backups (commit sanitised excerpts only) ---
+*running-config*
+*startup-config*
+*.conf
+*-full.cfg
+backups/
+
+# --- EVE-NG exports ---
+*.unl
+*.unl.zip
+
+# --- Secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.ppk
+id_rsa*
+id_ed25519*
+secrets.*
+*.secret
+credentials.json
+
+# --- Captures and logs ---
+*.pcap
+*.pcapng
+*.cap
+*.log
+
+# --- OS, editor, temp ---
 .DS_Store
 Thumbs.db
 *.swp
 *.bak
-*.unl
+*.tmp
+.vscode/
+.idea/
+
+# --- VM and lab images ---
+*.vmdk
+*.qcow2
+*.ova
+*.ovf
+*.iso
+*.vmem
+*.vmsn

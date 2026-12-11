@@ -34,7 +34,7 @@ Two paths to the internet, one firewall behind each router, twin core switches r
 flowchart TB
     I1["ISP-1<br/>via R1"] --> FW
     I2["ISP-2<br/>via R2"] --> FW
-    FW["HA firewalls<br/>FortiGate FW1 / FW2"] --> CORE["Redundant core switches<br/>DSW1 / DSW2 · HSRP · LACP"]
+    FW["FortiGate FW1 / FW2<br/>HA configured, not yet proven"] --> CORE["Redundant core switches<br/>DSW1 / DSW2 · HSRP · LACP"]
     CORE --> V["VLAN 10 Sales · VLAN 20 IT · VLAN 30 HR"]
     classDef core fill:#0f172a,stroke:#22d3ee,stroke-width:2px,color:#e5e7eb;
     classDef edge fill:#0b1220,stroke:#334155,stroke-width:1.5px,color:#cbd5e1;
@@ -47,8 +47,6 @@ The documented packet path is VLAN → access switch → DSW1 (HSRP active) → 
 ---
 
 <br/>
-
-<h2 align="center">Features</h2>
 
 ## Objectives
 
@@ -110,7 +108,11 @@ Configuration excerpts taken from the lab documentation are in [`configs/`](conf
 | [`configs/edge/R1.cfg`](configs/edge/R1.cfg) | Edge router with DHCP WAN and default-route origination |
 | [`configs/firewall/FW1-excerpt.cfg`](configs/firewall/FW1-excerpt.cfg) | FortiGate static route, OSPF redistribution and NAT policy |
 
-These are excerpts, not full running-configs. Full device configs can be added when exported from EVE-NG.
+These are excerpts, not full running-configs.
+
+> **Lab values only.** All addresses are private lab ranges used to document this topology. Change them to match your own environment, and do not reuse this setup in production without the hardening in [`notes/next-steps.md`](notes/next-steps.md).
+
+Before adding full device configs, remove or replace password and secret hashes (`<ADMIN_PASSWORD_HASH>`), pre-shared keys (`<HA_PASSWORD>`, `<VPN_PSK>`), SNMP community strings (`<SNMP_COMMUNITY>`), certificates and private keys, serial numbers, and any public IP (`<PUBLIC_IP>`).
 
 <br/>
 
@@ -168,7 +170,7 @@ See [`notes/troubleshooting.md`](notes/troubleshooting.md): VMware dropping traf
 
 ## Tools
 
-EVE-NG, VMware Workstation (VMnet8 NAT), Cisco IOS switching/routing images, FortiGate VM64-KVM (v7.6.x).
+EVE-NG, VMware Workstation (VMnet8 NAT), Cisco IOS switching/routing images, FortiGate VM64-KVM (v7.0.4).
 
 ## Author
 
